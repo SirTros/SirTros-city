@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151d">
+<title>Policejní dispečink | SirTros-city</title>
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#0b1017;--panel:#121b26;--panel2:#172331;--line:rgba(255,255,255,.085);--text:#edf4fb;--muted:#91a1b3;--blue:#36a9ff;--cyan:#4bd5e8;--red:#ff6474;--green:#4bd69a;--amber:#f5bd58}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#152b40 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:14px}.brand-icon{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(145deg,#168ee8,#1754a3);border-radius:15px;box-shadow:0 8px 28px #168ee833}.brand-icon i{width:25px;height:25px}.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.3px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.clock{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:#ffffff06}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:#ffffff08;color:var(--text);font-weight:650;font-size:13px;transition:.2s}.btn:hover{border-color:#36a9ff88;background:#36a9ff12;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#168ee8,#1766bd);border-color:transparent;color:white}.btn.danger{color:#ff8792}.btn i{width:16px;height:16px}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border:1px solid #e8ad4c33;background:#e8ad4c0d;color:#d8c49e;border-radius:12px;font-size:12px;line-height:1.55;margin-bottom:20px}.notice i{width:17px;flex:none;color:var(--amber);margin-top:1px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat{background:linear-gradient(145deg,#172331,#111923);border:1px solid var(--line);border-radius:15px;padding:17px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#36a9ff18;color:var(--blue)}.stat-icon i{width:17px;height:17px}.stat strong{display:block;font-size:27px;margin-top:12px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.5fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#141e2a,#101720);border:1px solid var(--line);border-radius:17px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{margin:0;font-size:15px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.panel-body{padding:19px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#b8c5d3}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b131d;color:var(--text);padding:11px 12px;outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.filters input:focus,.filters select:focus{border-color:#36a9ff99;box-shadow:0 0 0 3px #36a9ff12}.field textarea{min-height:82px;resize:vertical}.field select option,.filters select option{background:#121b26}.hint{font-size:10px;color:var(--muted)}.form-actions{display:flex;gap:9px;margin-top:16px}.form-actions button{flex:1}
+.section-tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#ffffff05;color:var(--muted);padding:8px 11px;border-radius:9px;font-size:11px;font-weight:700}.tab.active{background:#168ee81b;color:#7bc5ff;border-color:#36a9ff55}
+.filters{display:grid;grid-template-columns:1fr 180px;gap:9px;padding:15px 18px;border-bottom:1px solid var(--line)}.filters input,.filters select{font-size:12px;padding:10px}
+.records{padding:5px 18px 16px}.record{padding:15px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:start}.record:last-child{border-bottom:0}.record-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#36a9ff16;color:var(--blue)}.record-icon i{width:19px;height:19px}.record-icon.crash{background:#f5bd5818;color:var(--amber)}.record-icon.robbery{background:#ff647418;color:var(--red)}.record-title{font-size:13px;font-weight:750;margin:1px 0 5px}.record-meta{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--muted);font-size:10px}.record-desc{color:#b4c0cd;font-size:11px;line-height:1.5;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.tag{display:inline-flex;padding:4px 7px;border-radius:6px;background:#ffffff0b;color:#b8c7d7;font-size:9px;font-weight:750;letter-spacing:.3px}.tag.open{background:#f5bd5818;color:var(--amber)}.tag.done{background:#4bd69a18;color:var(--green)}.record-actions{display:flex;gap:5px}.icon-btn{width:30px;height:30px;border:1px solid var(--line);background:#ffffff05;color:var(--muted);border-radius:8px;display:grid;place-items:center}.icon-btn:hover{color:var(--red);border-color:#ff647455}.icon-btn i{width:14px;height:14px}
+.empty{text-align:center;padding:42px 15px;color:var(--muted)}.empty i{width:30px;height:30px;opacity:.5;margin-bottom:10px}.empty strong{display:block;color:#cbd6e1;font-size:13px;margin-bottom:5px}.empty span{font-size:11px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1a2c3d;border:1px solid #36a9ff66;color:#eaf6ff;padding:11px 16px;border-radius:10px;font-size:12px;box-shadow:0 10px 35px #0008;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#718195;font-size:10px;padding:18px 3px}.footer a{color:#8fcfff;text-decoration:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:15px}.topbar{align-items:flex-start}.brand h1{font-size:15px}.brand-icon{width:42px;height:42px}.clock{display:none}.top-actions .btn span{display:none}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.filters{grid-template-columns:1fr}.record{grid-template-columns:36px minmax(0,1fr) auto;gap:9px}.record-icon{width:36px;height:36px}.panel-body{padding:15px}.panel-head{padding:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><i data-lucide="shield-check"></i></div>
+    <div><h1>POLICEJNÍ DISPEČINK</h1><p>SIRTROS-CITY · EVIDENCE UDÁLOSTÍ A VÝJEZDŮ</p></div>
+  </div>
+  <div class="top-actions">
+    <div class="clock" id="clock">--.--.---- · --:--:--</div>
+    <button class="btn" id="exportBtn"><i data-lucide="download"></i><span>Exportovat</span></button>
+    <a class="btn" href="index.html"><i data-lucide="arrow-left"></i><span>Zpět na web</span></a>
+  </div>
+</header>
+
+<div class="notice"><i data-lucide="info"></i><div><strong>Herní evidence SirTros-city.</strong> Záznamy se ukládají pouze v tomto prohlížeči a zařízení. Nejsou automaticky sdílené s ostatními hráči. Nezadávej sem skutečné osobní ani citlivé údaje.</div></div>
+
+<section class="stats">
+  <article class="stat"><div class="stat-head"><span>Celkem událostí</span><span class="stat-icon"><i data-lucide="clipboard-list"></i></span></div><strong id="totalCount">0</strong><small>Všechny evidované záznamy</small></article>
+  <article class="stat"><div class="stat-head"><span>Otevřené případy</span><span class="stat-icon"><i data-lucide="activity"></i></span></div><strong id="openCount">0</strong><small>Čekají na uzavření</small></article>
+  <article class="stat"><div class="stat-head"><span>Naplánované výjezdy</span><span class="stat-icon"><i data-lucide="calendar-clock"></i></span></div><strong id="plannedCount">0</strong><small>Budoucí naplánované události</small></article>
+  <article class="stat"><div class="stat-head"><span>Dnes zapsáno</span><span class="stat-icon"><i data-lucide="calendar-check"></i></span></div><strong id="todayCount">0</strong><small>Záznamy s dnešním datem</small></article>
+</section>
+
+<main class="layout">
+<section class="panel">
+  <div class="panel-head"><div><h2 id="formHeading">Nový záznam</h2><p>Vyplň informace o události nebo výjezdu.</p></div><span class="tag">NOVÁ EVIDENCE</span></div>
+  <div class="panel-body">
+    <form id="recordForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="field"><label for="kind">Typ události</label><select id="kind" required><option value="Nehoda">Dopravní nehoda</option><option value="Bouracka">Bouračka</option><option value="Prepadeni">Přepadení – herní událost</option><option value="Kontrola">Silniční kontrola</option><option value="Jine">Jiná událost</option></select></div>
+        <div class="field"><label for="status">Stav záznamu</label><select id="status"><option value="open">Otevřený</option><option value="done">Uzavřený</option><option value="planned">Naplánovaný</option></select></div>
+        <div class="field"><label for="location">Místo události</label><input id="location" placeholder="Např. centrum, u nádraží" required maxlength="100"></div>
+        <div class="field"><label for="officers">Hlídka / policisté</label><input id="officers" placeholder="Např. SirTros, Hráč123" maxlength="120"></div>
+        <div class="field"><label for="vehicle">Typ vozidla</label><select id="vehicle"><option value="Osobní auto">Osobní auto</option><option value="Dodávka">Dodávka</option></select></div>
+        <div class="field"><label for="vehicleId">Označení vozidla</label><input id="vehicleId" placeholder="Např. POL-01" maxlength="30"></div>
+        <div class="field"><label for="date">Datum události / výjezdu</label><input id="date" type="date" required></div>
+        <div class="field"><label for="scheduled">Plánovaný čas výjezdu</label><input id="scheduled" type="time"></div>
+        <div class="field"><label for="departure">Skutečný čas výjezdu</label><input id="departure" type="time"></div>
+        <div class="field"><label for="arrival">Čas příjezdu</label><input id="arrival" type="time"></div>
+        <div class="field"><label for="returnTime">Čas návratu na stanici</label><input id="returnTime" type="time"></div>
+        <div class="field"><label for="caseId">Číslo případu</label><input id="caseId" placeholder="Automaticky při uložení" maxlength="30"></div>
+        <div class="field full"><label for="description">Popis události / poznámky</label><textarea id="description" placeholder="Stručný popis situace, průběh a výsledek..."></textarea></div>
+      </div>
+      <div class="form-actions"><button class="btn primary" type="submit" id="saveBtn"><i data-lucide="save"></i>Uložit záznam</button><button class="btn" type="button" id="resetBtn">Vymazat formulář</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><div><h2>Evidence událostí</h2><p>Historie nehod, zásahů a naplánovaných výjezdů.</p></div><span class="tag" id="visibleCount">0 ZÁZNAMŮ</span></div>
+  <div class="filters"><input id="searchInput" type="search" placeholder="Hledat místo, hlídku nebo číslo případu..."><select id="filterStatus"><option value="all">Všechny stavy</option><option value="open">Otevřené</option><option value="planned">Naplánované</option><option value="done">Uzavřené</option></select></div>
+  <div class="records" id="recordsList"><div class="empty"><i data-lucide="inbox"></i><strong>Zatím žádné záznamy</strong><span>První událost přidej pomocí formuláře.</span></div></div>
+</section>
+</main>
+<footer class="footer"><span>© 2026 SIRTROS-CITY · POLICEJNÍ DISPEČINK</span><span>Lokální herní evidence · <a href="index.html">Hlavní stránka</a></span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STORAGE_KEY = "sirtros-city-police-records-v1";
+const $ = id => document.getElementById(id);
+let records = loadRecords();
+function loadRecords(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(value)?value:[]}catch{return[]}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(records))}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function makeId(){return "STC-"+Date.now().toString().slice(-8)}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function updateClock(){$("clock").textContent=new Intl.DateTimeFormat("cs-CZ",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())}
+function labelKind(kind){return ({Nehoda:"Dopravní nehoda",Bouracka:"Bouračka",Prepadeni:"Přepadení",Kontrola:"Silniční kontrola",Jine:"Jiná událost"})[kind]||kind}
+function labelStatus(status){return ({open:"OTEVŘENÉ",done:"UZAVŘENÉ",planned:"NAPLÁNOVANÉ"})[status]||"OTEVŘENÉ"}
+function render(){
+ const todayCount=records.filter(r=>r.date===today()).length;
+ $("totalCount").textContent=records.length;
+ $("openCount").textContent=records.filter(r=>r.status==="open").length;
+ $("plannedCount").textContent=records.filter(r=>r.status==="planned"&&r.date>=today()).length;
+ $("todayCount").textContent=todayCount;
+ const q=$("searchInput").value.trim().toLocaleLowerCase("cs"),status=$("filterStatus").value;
+ const visible=records.filter(r=>(status==="all"||r.status===status)&&(!q||[r.location,r.officers,r.caseId,r.description,r.vehicleId,labelKind(r.kind)].join(" ").toLocaleLowerCase("cs").includes(q))).sort((a,b)=>(b.date+b.createdAt).localeCompare(a.date+a.createdAt));
+ $("visibleCount").textContent=visible.length+" ZÁZNAMŮ";
+ if(!visible.length){$("recordsList").innerHTML='<div class="empty"><i data-lucide="inbox"></i><strong>'+(records.length?"Nic jsme nenašli":"Zatím žádné záznamy")+'</strong><span>'+(records.length?"Zkus změnit hledání nebo filtr.":"První událost přidej pomocí formuláře.")+'</span></div>';lucide.createIcons();return}
+ $("recordsList").innerHTML=visible.map(r=>{
+ const icon=r.kind==="Prepadeni"?"alert-triangle":r.kind==="Bouracka"||r.kind==="Nehoda"?"car-front":r.kind==="Kontrola"?"clipboard-check":"file-text";
+ const kindClass=r.kind==="Prepadeni"?"robbery":r.kind==="Bouracka"||r.kind==="Nehoda"?"crash":"";
+ const times=[r.scheduled&&"Plán "+r.scheduled,r.departure&&"Výjezd "+r.departure,r.arrival&&"Příjezd "+r.arrival,r.returnTime&&"Návrat "+r.returnTime].filter(Boolean).join(" · ");
+ return '<article class="record"><div class="record-icon '+kindClass+'"><i data-lucide="'+icon+'"></i></div><div><div class="record-title">'+safe(labelKind(r.kind))+' · '+safe(r.location)+'</div><div class="record-meta"><span>'+safe(r.caseId)+'</span><span>'+safe(r.date)+'</span><span>'+safe(r.vehicle) +(r.vehicleId?" ("+safe(r.vehicleId)+")":"")+'</span>'+(r.officers?'<span>Hlídka: '+safe(r.officers)+'</span>':'')+'</div>'+(times?'<div class="record-meta" style="margin-top:7px">'+safe(times)+'</div>':'')+(r.description?'<p class="record-desc">'+safe(r.description)+'</p>':'')+'</div><div class="record-actions"><span class="tag '+safe(r.status)+'">'+labelStatus(r.status)+'</span><button class="icon-btn" type="button" title="Upravit" aria-label="Upravit" data-edit="'+safe(r.id)+'"><i data-lucide="pencil"></i></button><button class="icon-btn" type="button" title="Smazat" aria-label="Smazat" data-delete="'+safe(r.id)+'"><i data-lucide="trash-2"></i></button></div></article>'
+ }).join("");
+ lucide.createIcons();
+}
+function resetForm(){ $("recordForm").reset();$("editId").value="";$("date").value=today();$("formHeading").textContent="Nový záznam";$("saveBtn").innerHTML='<i data-lucide="save"></i>Uložit záznam';lucide.createIcons()}
+$("date").value=today();
+$("recordForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const editId=$("editId").value;
+ const old=records.find(r=>r.id===editId);
+ const entry={id:editId||makeId(),caseId:$("caseId").value.trim()||(old&&old.caseId)||makeId(),kind:$("kind").value,status:$("status").value,location:$("location").value.trim(),officers:$("officers").value.trim(),vehicle:$("vehicle").value,vehicleId:$("vehicleId").value.trim(),date:$("date").value,scheduled:$("scheduled").value,departure:$("departure").value,arrival:$("arrival").value,returnTime:$("returnTime").value,description:$("description").value.trim(),createdAt:old?old.createdAt:new Date().toISOString()};
+ if(old)records=records.map(r=>r.id===editId?entry:r);else records.unshift(entry);
+ persist();render();resetForm();showToast(old?"Záznam byl upraven.":"Záznam byl uložen.");
+});
+$("resetBtn").addEventListener("click",resetForm);
+$("searchInput").addEventListener("input",render);
+$("filterStatus").addEventListener("change",render);
+$("recordsList").addEventListener("click",event=>{
+ const edit=event.target.closest("[data-edit]"),del=event.target.closest("[data-delete]");
+ if(edit){const r=records.find(x=>x.id===edit.dataset.edit);if(!r)return;
+ $("editId").value=r.id;["kind","status","location","officers","vehicle","vehicleId","date","scheduled","departure","arrival","returnTime","caseId","description"].forEach(k=>$(k).value=r[k]??"");
+ $("formHeading").textContent="Upravit záznam";$("saveBtn").innerHTML='<i data-lucide="save"></i>Uložit změny';lucide.createIcons();$("recordForm").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(del){records=records.filter(r=>r.id!==del.dataset.delete);persist();render();if($("editId").value===del.dataset.delete)resetForm();showToast("Záznam byl smazán.")}
+});
+$("exportBtn").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sirtros-city-police-evidence-"+today()+".json";a.click();URL.revokeObjectURL(url);showToast("Export evidence byl připraven.");
+});
+updateClock();setInterval(updateClock,1000);render();lucide.createIcons();
+</script>
+</body>
+</html>
